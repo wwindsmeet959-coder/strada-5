@@ -13,10 +13,8 @@ class JioSaavnMusicSource(
     private val client: JioSaavnClient = JioSaavnClient()
 ) : MusicSource {
 
-    override suspend fun getHomeFeed(): List<Track> {
-        val songs = client.searchSongs("Arijit Singh top hits", limit = 15)
-        return songs.map { it.toTrack() }
-    }
+    override suspend fun getHomeFeed(): List<Track> =
+        client.searchSongs("Arijit Singh top hits", limit = 16).map { it.toTrack() }
 
     override suspend fun searchTracks(query: String): List<Track> {
         if (query.isBlank()) return emptyList()

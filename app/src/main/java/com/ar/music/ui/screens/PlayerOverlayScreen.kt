@@ -1,6 +1,7 @@
 package com.ar.music.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -27,11 +28,14 @@ import com.ar.music.data.model.formatTime
 import com.ar.music.ui.glass.ARGlassPanel
 import com.ar.music.ui.theme.LocalARPalette
 
+private val SPEEDS = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+
 @Composable
 fun PlayerOverlayScreen(
     track: Track,
     isPlaying: Boolean,
     isLiked: Boolean,
+    playbackSpeed: Float,
     positionMs: Long,
     durationMs: Long,
     lyrics: List<LyricsLine>,
@@ -39,6 +43,7 @@ fun PlayerOverlayScreen(
     onClose: () -> Unit,
     onTogglePlay: () -> Unit,
     onToggleLike: () -> Unit,
+    onCycleSpeed: () -> Unit,
     onPrev: () -> Unit,
     onNext: () -> Unit,
     onSeek: (Long) -> Unit,
@@ -50,10 +55,9 @@ fun PlayerOverlayScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 24.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Top bar
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -65,61 +69,39 @@ fun PlayerOverlayScreen(
             Text(
                 text = if (showLyrics) "LYRICS" else "NOW PLAYING",
                 color = p.ink3,
-                fontSize = 11.sp,
                 fontFamily = FontFamily.Monospace,
+                fontSize = 11.sp,
                 letterSpacing = 1.6.sp,
                 fontWeight = FontWeight.SemiBold
             )
             IconButton(onClick = { showLyrics = !showLyrics }) {
-                Icon(
-                    imageVector = Icons.Rounded.Lyrics,
-                    contentDescription = "Lyrics",
-                    tint = if (showLyrics) p.accent else p.ink2
-                )
+                Icon(Icons.Rounded.Lyrics, contentDescription = "Lyrics", tint = if (showLyrics) p.accent else p.ink2)
             }
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         if (showLyrics) {
-            ARGlassPanel(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                cornerRadius = 28.dp
-            ) {
+            ARGlassPanel(modifier = Modifier.fillMaxWidth().weight(1f), cornerRadius = 28.dp) {
                 when {
-                    isLoadingLyrics -> {
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(color = p.accent)
-                        }
+                    isLoadingLyrics -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = p.accent)
                     }
-                    lyrics.isEmpty() -> {
-                        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                            Text("No lyrics available for this track.", color = p.ink2, fontSize = 15.sp)
-                        }
+                    lyrics.isEmpty() -> Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                        Text("No lyrics available for this track.", color = p.ink2, fontSize = 15.sp)
                     }
-                    else -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(24.dp),
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
-                        ) {
-                            items(lyrics) { line ->
-                                Text(
-                                    text = line.text,
-                                    color = p.ink,
-                                    fontFamily = FontFamily.Serif,
-                                    fontSize = 22.sp,
-                                    lineHeight = 30.sp
-                                )
-                            }
+                    else -> LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        items(lyrics) { line ->
+                            Text(line.text, color = p.ink, fontFamily = FontFamily.Serif, fontSize = 22.sp, lineHeight = 30.sp)
                         }
                     }
                 }
             }
         } else {
-            // Editorial square artwork with soft studio shadow
             Box(
                 modifier = Modifier
                     .fillMaxWidth(0.86f)
@@ -130,12 +112,7 @@ fun PlayerOverlayScreen(
                 contentAlignment = Alignment.Center
             ) {
                 if (track.artworkUrl != null) {
-                    AsyncImage(
-                        model = track.artworkUrl,
-                        contentDescription = track.title,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    AsyncImage(model = track.artworkUrl, contentDescription = track.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 } else {
                     Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = p.accent, modifier = Modifier.size(64.dp))
                 }
@@ -143,90 +120,57 @@ fun PlayerOverlayScreen(
             Spacer(modifier = Modifier.weight(1f))
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
-        // Track title (Serif display) + Like
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = track.title,
-                    color = p.ink,
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 28.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = track.artist,
-                    color = p.ink2,
-                    fontSize = 15.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Text(track.title, color = p.ink, fontFamily = FontFamily.Serif, fontSize = 28.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(track.artist, color = p.ink2, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(p.accentSoft)
+                    .clickable { onCycleSpeed() }
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+            ) {
+                Text("${playbackSpeed}x", color = p.accent, fontFamily = FontFamily.Monospace, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
             IconButton(onClick = onToggleLike) {
-                Icon(
-                    imageVector = if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                    contentDescription = "Like",
-                    tint = if (isLiked) p.accent else p.ink2
-                )
+                Icon(if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = "Like", tint = if (isLiked) p.accent else p.ink2)
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
-        // Scrubber
         val safeDuration = durationMs.coerceAtLeast(1L)
         Slider(
             value = (positionMs.toFloat() / safeDuration.toFloat()).coerceIn(0f, 1f),
             onValueChange = { onSeek((it * safeDuration).toLong()) },
-            colors = SliderDefaults.colors(
-                thumbColor = p.accent,
-                activeTrackColor = p.accent,
-                inactiveTrackColor = p.line
-            ),
+            colors = SliderDefaults.colors(thumbColor = p.accent, activeTrackColor = p.accent, inactiveTrackColor = p.line),
             modifier = Modifier.fillMaxWidth()
         )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(formatTime(positionMs), color = p.ink3, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
             Text(formatTime(durationMs), color = p.ink3, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // Playback Controls
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onPrev) {
-                Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous", tint = p.ink, modifier = Modifier.size(34.dp))
+                Icon(Icons.Rounded.SkipPrevious, contentDescription = "Prev", tint = p.ink, modifier = Modifier.size(34.dp))
             }
             IconButton(
                 onClick = onTogglePlay,
-                modifier = Modifier
-                    .size(68.dp)
-                    .clip(CircleShape)
-                    .background(p.ink)
+                modifier = Modifier.size(68.dp).clip(CircleShape).background(p.ink)
             ) {
-                Icon(
-                    imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    contentDescription = if (isPlaying) "Pause" else "Play",
-                    tint = p.sky,
-                    modifier = Modifier.size(34.dp)
-                )
+                Icon(if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = null, tint = p.sky, modifier = Modifier.size(34.dp))
             }
             IconButton(onClick = onNext) {
                 Icon(Icons.Rounded.SkipNext, contentDescription = "Next", tint = p.ink, modifier = Modifier.size(34.dp))
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
     }
 }

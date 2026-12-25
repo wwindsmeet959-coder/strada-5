@@ -1,7 +1,10 @@
-# AR Music — Native Android (Editorial Studio UI + JioSaavn + ExoPlayer)
+# AR MUSIC — Native Android Replica (Kotlin + Jetpack Compose)
 
-Pure native Kotlin + Jetpack Compose rebuild faithfully matching the **AR-music-main** web design tokens (`tokens.css`):
-- Warm editorial off-white studio default theme (`#f4f2ed`, terracotta `#c7532c`, serif display headers) + toggleable dark studio theme (`#0d0e10`, coral `#ff9569`)
-- Ambient studio radial backdrop + floating frosted glass cards, floating pill bottom nav (Home, Search, Library, Profile), and floating MiniPlayer
-- Full-screen Now Playing overlay with integrated Lyrics view
-- Real `jiosaavn-kit` (`JioSaavnClient`, `JioSaavnDes`, `JioSaavnTrack`) + AndroidX Media3 `ExoPlayer` streaming + Coil album artwork
+Native Android rebuild of **AR-music-main** with:
+- Exact Editorial Studio tokens (`#f4f2ed` warm off-white, `#c7532c` terracotta, serif display, monospace labels) + Dark Studio toggle (`#0d0e10`, `#ff9569`)
+- **Home**: greeting, featured hero card, trending horizontal shelf
+- **Search**: exact `TRENDING_QUERIES` chips + live JioSaavn search
+- **Library**: all 5 tabs (`Liked Songs`, `Playlists`, `Albums`, `Artists`, `Downloads`)
+- **Profile**: listening stats, Private presentation toggles, Playback source card, and **About the Creator** screen with verbatim **Nishant** story, vision, and signature
+- **Now Playing**: full-screen overlay with artwork, seek scrubber, `0.75x–2x` speed toggle, like button, and Lyrics toggle
+- **JioSaavn + ExoPlayer** streaming + preinstalled Android SDK GitHub Actions workflow

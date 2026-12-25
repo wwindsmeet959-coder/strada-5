@@ -9,10 +9,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-/**
- * Exact design tokens ported from AR-music-main/src/styles/tokens.css
- * Editorial studio aesthetic: warm off-white neutrals, terracotta accent, subtle frosted glass.
- */
 @Immutable
 data class ARPalette(
     val isDark: Boolean,
@@ -27,9 +23,9 @@ data class ARPalette(
     val line: Color,
     val accent: Color,
     val accentSoft: Color,
+    val good: Color,
     val glassBg: Color,
-    val glassBorder: Color,
-    val navBg: Color
+    val glassBorder: Color
 )
 
 val LightARPalette = ARPalette(
@@ -45,9 +41,9 @@ val LightARPalette = ARPalette(
     line = Color(0x17171613),
     accent = Color(0xFFC7532C),
     accentSoft = Color(0x1AC7532C),
-    glassBg = Color(0xB8FFFFFF),
-    glassBorder = Color(0xCCFFFFFF),
-    navBg = Color(0xD9FFFFFF)
+    good = Color(0xFF2F7A54),
+    glassBg = Color(0xA6FFFFFF),
+    glassBorder = Color(0xCCFFFFFF)
 )
 
 val DarkARPalette = ARPalette(
@@ -63,43 +59,22 @@ val DarkARPalette = ARPalette(
     line = Color(0x1CFFFFFF),
     accent = Color(0xFFFF9569),
     accentSoft = Color(0x24FF9569),
-    glassBg = Color(0xA61A1A1D),
-    glassBorder = Color(0x24FFFFFF),
-    navBg = Color(0xCC161619)
+    good = Color(0xFF7FD3A3),
+    glassBg = Color(0x9E1A1A1D),
+    glassBorder = Color(0x24FFFFFF)
 )
 
 val LocalARPalette = staticCompositionLocalOf { LightARPalette }
 
 @Composable
-fun ARMusicTheme(
-    darkTheme: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    val palette = if (darkTheme) DarkARPalette else LightARPalette
-    val colorScheme = if (darkTheme) {
-        darkColorScheme(
-            primary = palette.accent,
-            background = palette.sky,
-            surface = palette.glassBg,
-            onPrimary = Color.Black,
-            onBackground = palette.ink,
-            onSurface = palette.ink
-        )
+fun ARMusicTheme(darkTheme: Boolean = false, content: @Composable () -> Unit) {
+    val p = if (darkTheme) DarkARPalette else LightARPalette
+    val scheme = if (darkTheme) {
+        darkColorScheme(primary = p.accent, background = p.sky, surface = p.glassBg, onPrimary = Color.Black, onBackground = p.ink, onSurface = p.ink)
     } else {
-        lightColorScheme(
-            primary = palette.accent,
-            background = palette.sky,
-            surface = palette.glassBg,
-            onPrimary = Color.White,
-            onBackground = palette.ink,
-            onSurface = palette.ink
-        )
+        lightColorScheme(primary = p.accent, background = p.sky, surface = p.glassBg, onPrimary = Color.White, onBackground = p.ink, onSurface = p.ink)
     }
-
-    CompositionLocalProvider(LocalARPalette provides palette) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            content = content
-        )
+    CompositionLocalProvider(LocalARPalette provides p) {
+        MaterialTheme(colorScheme = scheme, content = content)
     }
 }

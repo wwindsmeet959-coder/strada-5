@@ -28,16 +28,8 @@ class MainActivity : ComponentActivity() {
                     onToggleTheme = {
                         isDark = !isDark
                         enableEdgeToEdge(
-                            statusBarStyle = if (isDark) {
-                                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-                            } else {
-                                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
-                            },
-                            navigationBarStyle = if (isDark) {
-                                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-                            } else {
-                                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
-                            }
+                            statusBarStyle = if (isDark) SystemBarStyle.dark(AndroidColor.TRANSPARENT) else SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+                            navigationBarStyle = if (isDark) SystemBarStyle.dark(AndroidColor.TRANSPARENT) else SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
                         )
                     }
                 )
