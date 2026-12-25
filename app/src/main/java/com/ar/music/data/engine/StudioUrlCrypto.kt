@@ -1,19 +1,14 @@
-package com.ar.music.data.source
+package com.ar.music.data.engine
 
 import android.util.Base64
 import java.nio.charset.StandardCharsets
 import javax.crypto.Cipher
 import javax.crypto.spec.SecretKeySpec
 
-/**
- * JioSaavn encrypts media URLs with DES/ECB/PKCS5Padding under a fixed key
- * that ships inside its clients. This turns `encrypted_media_url` back into
- * the plain https CDN URL. Plain URLs are returned unchanged (https-forced).
- */
-object JioSaavnDes {
+internal object StudioUrlCrypto {
     private const val KEY = "38346591"
 
-    fun decryptMediaUrl(value: String): String {
+    fun decrypt(value: String): String {
         val v = value.trim()
         if (v.isEmpty()) return ""
         if (v.startsWith("https://", ignoreCase = true)) return v

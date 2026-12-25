@@ -1,1 +1,1 @@
-# Keep data classes if ProGuard/R8 is enabled later
+# Keep data models if R8 is enabled later

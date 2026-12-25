@@ -1,10 +1,10 @@
-# AR MUSIC — Native Android Replica (Kotlin + Jetpack Compose)
+# AR MUSIC — Native Android Studio App (Kotlin + Jetpack Compose)
 
-Native Android rebuild of **AR-music-main** with:
-- Exact Editorial Studio tokens (`#f4f2ed` warm off-white, `#c7532c` terracotta, serif display, monospace labels) + Dark Studio toggle (`#0d0e10`, `#ff9569`)
-- **Home**: greeting, featured hero card, trending horizontal shelf
-- **Search**: exact `TRENDING_QUERIES` chips + live JioSaavn search
-- **Library**: all 5 tabs (`Liked Songs`, `Playlists`, `Albums`, `Artists`, `Downloads`)
-- **Profile**: listening stats, Private presentation toggles, Playback source card, and **About the Creator** screen with verbatim **Nishant** story, vision, and signature
-- **Now Playing**: full-screen overlay with artwork, seek scrubber, `0.75x–2x` speed toggle, like button, and Lyrics toggle
-- **JioSaavn + ExoPlayer** streaming + preinstalled Android SDK GitHub Actions workflow
+Native Android build matching the latest AR MUSIC Editorial Studio design:
+- **Built-in native streaming engine**: runs completely internally inside the app with direct Media3 ExoPlayer playback up to 320 kbps — no external URL fields or third-party branding shown in the UI.
+- **Home**: Editorial greeting, `"Sound, held in glass."`, live Editor's Pick hero card, Continue Listening, Quick Picks (`01`–`04`), Trending Now numbered table, Mood & Genre grid, Editorial Playlists, and Artists to Know.
+- **Search**: Recent searches, Trending searches chips, and instant catalog search.
+- **Library**: 5 tabs (`Liked Songs`, `Playlists`, `Albums`, `Artists`, `Downloads`), custom playlist creation, Play & Shuffle, and device-local persistence.
+- **Profile & About Creator**: Editable listener profile, listening stats, most played artists, local-first studio data, and **About the Creator (`Nishant`)** with verbatim story, vision, message, and signature.
+- **Settings**: Audio quality selector (`Auto / 320 / 160 / 96 kbps`), Light/Dark/System theme, live Liquid Glass sliders, Lyric screen styles (`Karaoke`, `Apple`, `Holo`, `Classic`, `Minimal`), and Equalizer presets.
+- **Now Playing**: Floating MiniPlayer + full-screen player with artwork, Lyrics, Queue, Shuffle, Repeat, Speed (`0.75x`–`2x`), Seek bar, and Volume slider.

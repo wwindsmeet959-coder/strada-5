@@ -5,29 +5,105 @@ data class Track(
     val title: String,
     val artist: String,
     val album: String = "",
+    val year: String? = null,
     val durationSec: Int = 0,
-    val artworkUrl: String? = null
+    val artworkUrl: String? = null,
+    val supports320: Boolean = true
 ) {
     val durationMs: Long get() = durationSec * 1000L
 }
+
+data class ResolvedAudio(
+    val url: String,
+    val bitrateKbps: Int? = null,
+    val headers: Map<String, String> = emptyMap()
+)
+
+data class HomeFeedData(
+    val featured: Track? = null,
+    val quickPicks: List<Track> = emptyList(),
+    val trending: List<Track> = emptyList()
+)
 
 data class LyricsLine(
     val timestampMs: Long,
     val text: String
 )
 
-data class UserProfile(
-    val username: String = "listener",
-    val displayName: String = "AR Listener",
-    val bio: String = "Independent music & Liquid Glass studio",
-    val location: String = "India",
-    val isPrivate: Boolean = false,
-    val showRecentlyPlayed: Boolean = true,
-    val genres: List<String> = listOf("Indie", "Bollywood", "Lo-Fi", "Ambient"),
-    val favoriteArtists: List<String> = listOf("Arijit Singh", "Coldplay", "Prateek Kuhad")
+data class UserPlaylist(
+    val id: String,
+    val name: String,
+    val tracks: List<Track> = emptyList()
 )
 
-/** Verbatim creator copy from AR-music-main/src/components/overlays/AboutGuide.tsx */
+data class MoodCategory(
+    val label: String,
+    val query: String
+)
+
+data class EditorialPlaylist(
+    val tag: String,
+    val title: String,
+    val subtitle: String,
+    val query: String
+)
+
+data class ArtistSpotlight(
+    val name: String,
+    val subtitle: String
+)
+
+enum class ThemeModeOption(val label: String) {
+    LIGHT("Light"),
+    DARK("Dark"),
+    SYSTEM("System")
+}
+
+enum class AudioQualityOption(val label: String, val shortLabel: String) {
+    AUTO("Auto (Up to 320 kbps)", "320 kbps"),
+    KBPS_320("320 kbps", "320 kbps"),
+    KBPS_160("160 kbps", "160 kbps"),
+    KBPS_96("96 kbps", "96 kbps")
+}
+
+enum class LyricStyleOption(val label: String) {
+    KARAOKE("Karaoke"),
+    APPLE("Apple"),
+    HOLO("Holo"),
+    CLASSIC("Classic"),
+    MINIMAL("Minimal")
+}
+
+data class StudioPreferences(
+    val themeMode: ThemeModeOption = ThemeModeOption.LIGHT,
+    val audioQuality: AudioQualityOption = AudioQualityOption.AUTO,
+    val glassIntensity: Float = 0.62f,
+    val frosting: Float = 0.55f,
+    val ambientGlow: Float = 0.85f,
+    val lyricStyle: LyricStyleOption = LyricStyleOption.KARAOKE,
+    val eqPreset: String = "Flat",
+    val playbackSpeed: Float = 1.0f,
+    val volume: Float = 1.0f
+)
+
+data class ListenerProfile(
+    val displayName: String = "Alex Mercer",
+    val bio: String = "Collecting quiet records and bright mornings since 2024.",
+    val location: String = "Himachal Pradesh, IN"
+) {
+    val monogram: String
+        get() = displayName
+            .split(" ")
+            .filter { it.isNotBlank() }
+            .map { it.first().uppercaseChar() }
+            .joinToString("")
+            .take(2)
+            .ifBlank { "AR" }
+
+    val firstName: String
+        get() = displayName.substringBefore(" ").ifBlank { "Listener" }
+}
+
 object CreatorCopy {
     const val NAME = "Nishant"
     const val ROLE = "Founder & Creator of AR MUSIC"
@@ -42,7 +118,46 @@ object CreatorCopy {
     const val MESSAGE = "Thank you for being part of the AR MUSIC journey. Every listener and every bit of feedback helps this project grow."
 }
 
-fun formatTime(ms: Long): String {
+object StudioCatalog {
+    val trendingQueries = listOf(
+        "Arijit Singh", "Coldplay", "Taylor Swift", "Prateek Kuhad",
+        "Shreya Ghoshal", "Ed Sheeran", "Diljit Dosanjh", "A. R. Rahman"
+    )
+
+    val moods = listOf(
+        MoodCategory("Lo-Fi Chill", "hindi lofi chill"),
+        MoodCategory("Bollywood Romance", "arijit singh romantic"),
+        MoodCategory("Indie Acoustic", "prateek kuhad anuv jain"),
+        MoodCategory("Punjabi Hits", "diljit dosanjh hits"),
+        MoodCategory("Focus Ambient", "instrumental ambient focus"),
+        MoodCategory("Late Night Drive", "late night hindi chill"),
+        MoodCategory("Retro Classics", "a r rahman 90s hits"),
+        MoodCategory("Pop Anthems", "coldplay ed sheeran pop")
+    )
+
+    val editorialPlaylists = listOf(
+        EditorialPlaylist("PLAYLIST · 01", "Liquid Mornings", "Slow light, soft acoustic edges", "prateek kuhad anuv jain acoustic"),
+        EditorialPlaylist("PLAYLIST · 02", "After Hours, Softly", "Late-night city pop & mellow vocals", "arijit singh slow romantic"),
+        EditorialPlaylist("PLAYLIST · 03", "Focus Field", "Deep work, instrumental calm", "a r rahman instrumental theme"),
+        EditorialPlaylist("PLAYLIST · 04", "Sun Room", "Bright weekend indie & pop", "coldplay upbeat hits")
+    )
+
+    val artists = listOf(
+        ArtistSpotlight("Arijit Singh", "Bollywood · Soul"),
+        ArtistSpotlight("Prateek Kuhad", "Indie · Acoustic"),
+        ArtistSpotlight("A. R. Rahman", "Maestro · Film Score"),
+        ArtistSpotlight("Shreya Ghoshal", "Melodic · Classics"),
+        ArtistSpotlight("Diljit Dosanjh", "Punjabi · Global"),
+        ArtistSpotlight("Coldplay", "Alt Rock · Stadium")
+    )
+
+    val eqPresets = listOf("Flat", "Warm", "Bright", "Bass boost")
+    val playbackSpeeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+}
+
+fun formatTimeMs(ms: Long): String {
     val totalSec = (ms / 1000L).coerceAtLeast(0L)
     return "%d:%02d".format(totalSec / 60, totalSec % 60)
 }
+
+fun formatTimeSec(sec: Int): String = formatTimeMs(sec.coerceAtLeast(0) * 1000L)
