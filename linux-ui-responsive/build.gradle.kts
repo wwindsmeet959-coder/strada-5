@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.compose") version "1.7.3"
 }
 
-group = "com.ar.music"
+group = "com.nightshot.music"
 version = "1.0.0"
 
 kotlin {
@@ -22,13 +22,13 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "com.ar.music.MainKt"
+        mainClass = "com.nightshot.music.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "NightShot"
             packageVersion = "1.0.0"
-            description = "AR Music — Linux desktop UI"
+            description = "Night Shot — Linux desktop UI"
         }
     }
 }

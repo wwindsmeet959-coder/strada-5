@@ -1,0 +1,40 @@
+{
+  "versionCode": 18,
+  "versionName": "3.5.4",
+  "downloadUrl": "https://github.com/wwindsmeet959-coder/Night-Shot/releases/download/V3.5.4/NightShot-v3.5.4.apk",
+  "sha256": "",
+  "size": "79.1 MB",
+  "releaseDate": "23 December 2026",
+  "bannerUrl": "https://raw.githubusercontent.com/wwindsmeet959-coder/Night-Shot/main/Banner/Update.png",
+  "changelog": [
+    {
+      "title": "Night Shot Release",
+      "description": "Renamed to Night Shot with a new application package."
+    },
+    {
+      "title": "Android Auto Support",
+      "description": "Browse your library, search, resume playback, like tracks, and cycle repeat mode directly from your car display."
+    },
+    {
+      "title": "Instagram Stories & Reels Sharing",
+      "description": "Share song clips directly to Instagram Stories and Reels from the Discover page, with optional 8D and reverb audio effects."
+    },
+    {
+      "title": "8D Audio & Reverb Effects",
+      "description": "Added smooth 360° 8D audio rotation with speed control, customizable stereo Freeverb presets and sliders, mini Reset buttons, and full Android Auto support."
+    },
+    {
+      "title": "Light Mode & Mini-Player",
+      "description": "Introduced a fresh Light Mode across the app along with a refined, smoothly animated mini-player style."
+    },
+    {
+      "title": "Playback & Download Fixes",
+      "description": "Improved offline-first download playback, stream fallback handling, online vs. local playlist separation, Audio Pipeline accuracy, and overall stability."
+    },
+    {
+      "title": "In-App Updater",
+      "description": "Self-updates now check the Night Shot repository for trusted release builds with SHA-256 and signing certificate verification."
+    }
+  ],
+  "additionalNotes": "If you run into any playback or app issues, please download your local logs and open an issue on GitHub (github.com/wwindsmeet959-coder/Night-Shot/issues)."
+}

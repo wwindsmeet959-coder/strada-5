@@ -1,9 +1,9 @@
 # Night Shot — Linux Desktop UI
 
-A standalone **Compose Multiplatform (Desktop)** build of the AR MUSIC UI for
+A standalone **Compose Multiplatform (Desktop)** build of the Night Shot UI for
 Arch Linux / general Linux desktops.
 
-The original Android app in `../app` is **completely untouched**.
+This module is independent of the Android app in `../app`.
 
 ## How the UI stretches
 
@@ -54,7 +54,7 @@ night-shot
 linux-ui-responsive/
 ├── build.gradle.kts
 ├── settings.gradle.kts
-└── src/main/kotlin/com/ar/music/
+└── src/main/kotlin/com/nightshot/music/
     ├── Main.kt                  # Desktop window entry point
     ├── data/
     │   ├── DemoCatalog.kt       # Offline demo feed for the UI preview
