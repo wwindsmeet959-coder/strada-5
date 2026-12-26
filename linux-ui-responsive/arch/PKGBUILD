@@ -1,0 +1,32 @@
+# Maintainer: Night Shot
+pkgname=night-shot
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="AR Music — Night Shot Linux desktop UI"
+arch=('x86_64')
+url="https://github.com/wwindsmeet959-coder/Night-Shot"
+license=('MIT')
+depends=('jre17-openjdk')
+options=('!strip')
+source=("NightShot-linux-x64.tar.gz")
+noextract=()
+sha256sums=('SKIP')
+
+package() {
+  install -d "$pkgdir/opt/night-shot"
+  tar -xzf "$srcdir/NightShot-linux-x64.tar.gz" -C "$pkgdir/opt/night-shot" --strip-components=1
+
+  install -d "$pkgdir/usr/bin"
+  ln -s /opt/night-shot/bin/NightShot "$pkgdir/usr/bin/night-shot"
+
+  install -d "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/night-shot.desktop" <<'EOF'
+[Desktop Entry]
+Name=Night Shot
+Comment=AR Music — Linux desktop UI
+Exec=/opt/night-shot/bin/NightShot
+Type=Application
+Categories=Audio;Music;Player;
+Terminal=false
+EOF
+}

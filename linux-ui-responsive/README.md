@@ -34,6 +34,20 @@ gradle packageDeb     # .deb in build/compose/binaries/main/deb
 gradle packageRpm     # .rpm in build/compose/binaries/main/rpm
 ```
 
+### Arch Linux package
+
+The GitHub Actions workflow (`.github/workflows/build-linux.yml`) runs inside
+an `archlinux:latest` container, builds the app, and produces a native Arch
+package `night-shot-1.0.0-1-x86_64.pkg.tar.zst` using `makepkg` and
+`linux-ui-responsive/arch/PKGBUILD`.
+
+Install it with:
+
+```bash
+sudo pacman -U night-shot-1.0.0-1-x86_64.pkg.tar.zst
+night-shot
+```
+
 ## Structure
 
 ```

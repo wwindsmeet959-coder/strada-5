@@ -1,4 +1,4 @@
-name: Build Linux Desktop (Night Shot)
+name: Build Arch Linux Desktop (Night Shot)
 
 on:
   push:
@@ -24,61 +24,72 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-linux:
-    name: Build Linux desktop UI
+  build-arch:
+    name: Build Night Shot on Arch Linux
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
-    defaults:
-      run:
-        working-directory: linux-ui-responsive
+    timeout-minutes: 30
+    container:
+      image: archlinux:latest
 
     steps:
+      - name: Install Arch Linux build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            git nodejs jdk17-openjdk jre17-openjdk \
+            base-devel curl unzip
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify Linux project structure
+      - name: Verify Arch Linux environment
+        working-directory: linux-ui-responsive
         run: |
+          cat /etc/os-release
+          java -version
           ls -la
-          test -f settings.gradle.kts
-          test -f build.gradle.kts
 
-      - name: Install packaging tools
+      - name: Install pinned Gradle 8.9
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fakeroot dpkg rpm
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.9"
+          curl -fsSL -o /tmp/gradle.zip \
+            https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.9/bin" >> "$GITHUB_PATH"
 
       - name: Build application
+        working-directory: linux-ui-responsive
         run: gradle build --no-daemon --stacktrace
 
-      - name: Package DEB
-        run: gradle packageDeb --no-daemon --stacktrace
-
       - name: Build runnable distributable
+        working-directory: linux-ui-responsive
         run: gradle createDistributable --no-daemon --stacktrace
 
-      - name: Upload DEB package
+      - name: Archive runnable app
+        working-directory: linux-ui-responsive
+        run: |
+          tar -czf NightShot-linux-x64.tar.gz \
+            -C build/compose/binaries/main/app NightShot
+
+      - name: Build Arch Linux package (.pkg.tar.zst)
+        working-directory: linux-ui-responsive
+        run: |
+          useradd -m builder
+          mkdir -p /tmp/pkgbuild
+          cp arch/PKGBUILD /tmp/pkgbuild/
+          cp NightShot-linux-x64.tar.gz /tmp/pkgbuild/
+          chown -R builder:builder /tmp/pkgbuild
+          su - builder -c "cd /tmp/pkgbuild && makepkg -f --nodeps --noconfirm"
+          ls -la /tmp/pkgbuild/*.pkg.tar.zst
+
+      - name: Upload Arch Linux package
         uses: actions/upload-artifact@v4
         with:
-          name: NightShot-linux-deb
-          path: linux-ui-responsive/build/compose/binaries/main/deb/*.deb
-          if-no-files-found: warn
+          name: NightShot-archlinux-pkg
+          path: /tmp/pkgbuild/*.pkg.tar.zst
           retention-days: 14
 
-      - name: Upload runnable app
+      - name: Upload runnable app tarball
         uses: actions/upload-artifact@v4
         with:
-          name: NightShot-linux-app
-          path: linux-ui-responsive/build/compose/binaries/main/app
+          name: NightShot-linux-x64-app
+          path: linux-ui-responsive/NightShot-linux-x64.tar.gz
           retention-days: 14
