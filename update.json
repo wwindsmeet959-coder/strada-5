@@ -1,11 +1,11 @@
 {
   "versionCode": 18,
   "versionName": "3.5.4",
-  "downloadUrl": "https://github.com/wwindsmeet959-coder/Night-Shot/releases/download/V3.5.4/NightShot-v3.5.4.apk",
+  "downloadUrl": "https://github.com/wwindsmeet959-coder/strada-5/releases/download/V3.5.4/NightShot-v3.5.4.apk",
   "sha256": "",
   "size": "79.1 MB",
   "releaseDate": "23 December 2026",
-  "bannerUrl": "https://raw.githubusercontent.com/wwindsmeet959-coder/Night-Shot/main/Banner/Update.png",
+  "bannerUrl": "https://raw.githubusercontent.com/wwindsmeet959-coder/strada-5/main/Banner/Update.png",
   "changelog": [
     {
       "title": "Night Shot Release",
@@ -36,5 +36,5 @@
       "description": "Self-updates now check the Night Shot repository for trusted release builds with SHA-256 and signing certificate verification."
     }
   ],
-  "additionalNotes": "If you run into any playback or app issues, please download your local logs and open an issue on GitHub (github.com/wwindsmeet959-coder/Night-Shot/issues)."
+  "additionalNotes": "If you run into any playback or app issues, please download your local logs and open an issue on GitHub (github.com/wwindsmeet959-coder/strada-5/issues)."
 }

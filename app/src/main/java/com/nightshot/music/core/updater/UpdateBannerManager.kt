@@ -25,7 +25,7 @@ class UpdateBannerManager @Inject constructor(
 ) {
     companion object {
         private const val TAG = "UpdateBannerManager"
-        const val DEFAULT_BANNER_URL = "https://raw.githubusercontent.com/wwindsmeet959-coder/Night-Shot/main/Banner/Update.png"
+        const val DEFAULT_BANNER_URL = "https://raw.githubusercontent.com/wwindsmeet959-coder/strada-5/main/Banner/Update.png"
         private const val PREFS_NAME = "nightshot_update_banner_prefs"
         private const val KEY_LAST_BANNER_URL = "last_banner_url"
         private const val KEY_LAST_REMOTE_HASH = "last_remote_hash"

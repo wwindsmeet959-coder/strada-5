@@ -136,7 +136,7 @@ class UpdateManager @Inject constructor(
 
     private val gson = Gson()
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    private val UPDATE_JSON_URL = "https://raw.githubusercontent.com/wwindsmeet959-coder/Night-Shot/main/update.json"
+    private val UPDATE_JSON_URL = "https://raw.githubusercontent.com/wwindsmeet959-coder/strada-5/main/update.json"
 
     private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()

@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateVerificationTest {
-    private val releases = "https://github.com/wwindsmeet959-coder/Night-Shot/releases/download"
+    private val releases = "https://github.com/wwindsmeet959-coder/strada-5/releases/download"
 
     @Test
     fun acceptsOfficialReleaseApk() {

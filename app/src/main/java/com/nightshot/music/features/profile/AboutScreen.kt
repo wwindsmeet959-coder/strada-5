@@ -266,7 +266,7 @@ fun AboutScreen(
             AboutActionRow(
                 icon = Icons.Rounded.Star,
                 title = "Star on GitHub",
-                onClick = { uriHandler.openUri("https://github.com/wwindsmeet959-coder/Night-Shot") }
+                onClick = { uriHandler.openUri("https://github.com/wwindsmeet959-coder/strada-5") }
             )
 
             HorizontalDivider(color = ObsidianChrome.ink.copy(alpha = 0.06f))
@@ -274,7 +274,7 @@ fun AboutScreen(
             AboutActionRow(
                 icon = Icons.AutoMirrored.Rounded.Send,
                 title = "Help Us to Improve",
-                onClick = { uriHandler.openUri("https://github.com/wwindsmeet959-coder/Night-Shot/issues") }
+                onClick = { uriHandler.openUri("https://github.com/wwindsmeet959-coder/strada-5/issues") }
             )
 
             HorizontalDivider(color = ObsidianChrome.ink.copy(alpha = 0.06f))
